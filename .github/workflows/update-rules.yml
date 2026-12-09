@@ -1,0 +1,58 @@
+name: rules.json aktualisieren
+
+on:
+  # Jeden Montag um 05:17 UTC
+  schedule:
+    - cron: '17 5 * * 1'
+  # Sofort, wenn du oder das Add-on meine-regeln.json ändert (oder das Skript geändert wird)
+  push:
+    branches: [main]
+    paths:
+      - 'meine-regeln.json'
+      - 'scripts/build-rules.mjs'
+  # Von Hand: Reiter "Actions" → "rules.json aktualisieren" → "Run workflow"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-rules
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Eigenes Repository holen
+        uses: actions/checkout@v4
+
+      - name: Öffentliche Regeln (DuckDuckGo Autoconsent) holen
+        uses: actions/checkout@v4
+        with:
+          repository: duckduckgo/autoconsent
+          path: autoconsent
+          sparse-checkout: rules/autoconsent
+
+      - name: Node.js einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: rules.json erzeugen
+        run: node scripts/build-rules.mjs --autoconsent ./autoconsent --mine meine-regeln.json --out rules.json
+
+      - name: Änderungen speichern
+        run: |
+          rm -rf autoconsent
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rules.json
+          if git diff --cached --quiet; then
+            echo "Keine Änderungen."
+          else
+            git commit -m "rules.json aktualisiert"
+            # Falls das Add-on inzwischen meine-regeln.json hochgeladen hat: erst nachziehen, dann speichern
+            git pull --rebase origin main
+            git push
+          fi
