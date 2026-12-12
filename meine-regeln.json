@@ -1,5 +1,14 @@
 {
   "format": "cookie-pilot",
   "version": 1,
-  "customRules": {}
+  "customRules": {
+    "banking.c24.de": [
+      {
+        "action": "click",
+        "selector": "div.small-button.ml-md-3.mt-3:nth-of-type(2)",
+        "text": "alle akzeptieren",
+        "added": "2026-12-12"
+      }
+    ]
+  }
 }
