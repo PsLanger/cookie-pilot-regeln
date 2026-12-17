@@ -18,6 +18,14 @@
         "added": "2026-12-12"
       }
     ],
+    "c2.synology.com": [
+      {
+        "action": "click",
+        "selector": "div.scb_btn.btn_accept.scb_btn_lg:nth-of-type(3)",
+        "text": "einverstanden",
+        "added": "2026-12-17"
+      }
+    ],
     "check24.de": [
       {
         "action": "click",
