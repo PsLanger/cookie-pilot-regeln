@@ -17,6 +17,14 @@
         "text": "alle akzeptieren",
         "added": "2026-12-12"
       }
+    ],
+    "check24.de": [
+      {
+        "action": "click",
+        "selector": "div.c24-cookie-consent-notice-buttons.clearfix:nth-of-type(3) > a.c24-cookie-consent-button:nth-of-type(2)",
+        "text": "geht klar",
+        "added": "2026-12-17"
+      }
     ]
   }
 }
