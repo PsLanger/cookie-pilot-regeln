@@ -33,6 +33,14 @@
         "text": "geht klar",
         "added": "2026-12-17"
       }
+    ],
+    "fleischhacker.biz": [
+      {
+        "action": "click",
+        "selector": "#ccConsentAcceptAllButton",
+        "text": "alle cookies akzeptieren",
+        "added": "2026-12-18"
+      }
     ]
   }
 }
