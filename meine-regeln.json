@@ -41,6 +41,14 @@
         "text": "alle cookies akzeptieren",
         "added": "2026-12-18"
       }
+    ],
+    "rotkreuzshop.de": [
+      {
+        "action": "click",
+        "selector": "button[aria-label=\"Alles akzeptieren\"]",
+        "text": "alles akzeptieren",
+        "added": "2026-12-21"
+      }
     ]
   }
 }
