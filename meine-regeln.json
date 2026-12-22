@@ -34,6 +34,14 @@
         "added": "2026-12-17"
       }
     ],
+    "emtb-news.de": [
+      {
+        "action": "click",
+        "selector": "div.actions:nth-of-type(2) > astro-island > button._button_y4xpq_3._isLarge_y4xpq_99",
+        "text": "einwilligen & weiter",
+        "added": "2026-12-22"
+      }
+    ],
     "fleischhacker.biz": [
       {
         "action": "click",
