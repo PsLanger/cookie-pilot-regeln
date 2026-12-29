@@ -50,6 +50,14 @@
         "added": "2026-12-18"
       }
     ],
+    "kb.synology.com": [
+      {
+        "action": "click",
+        "selector": "div.scb_btn.btn_accept.scb_btn_lg:nth-of-type(2)",
+        "text": "einverstanden",
+        "added": "2026-12-30"
+      }
+    ],
     "rotkreuzshop.de": [
       {
         "action": "click",
